@@ -180,4 +180,71 @@ nav .fa {
 }
 
 h1 {
-    font-size: 56
+    font-size: 56px;
+    font-weight: 600;
+}
+
+p {
+    color: black;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 30px;
+    padding: 19px;
+}
+
+/*----------footer--------*/
+.site-footer {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #5c5e62;
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #f5f5f5;
+}
+
+.footer-note p {
+    max-width: 800px;
+    margin: 0 auto 20px;
+    line-height: 1.6;
+}
+
+.footer-note a {
+    color: #5c5e62;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+}
+
+.footer-note a:hover {
+    border-bottom: 1px solid #5c5e62;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.footer-links a {
+    color: #5c5e62;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+}
+
+.footer-links a:hover {
+    border-bottom: 1px solid #5c5e62;
+}
+
+@media (max-width: 768px) {
+    .site-footer {
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        color: #5c5e62;
+        text-align: center;
+        padding: 40px 20px;
+        background-color: #f5f5f5;
+    }
+}
