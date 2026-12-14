@@ -1,3 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription | ShipDecKK</title>
+    <link rel="icon" href="logoo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .header {
+            min-height: 100vh;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(4, 9, 30, 0.35), rgba(4, 9, 30, 0.35));
+            z-index: 1;
+        }
+
+        .back-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        nav {
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            padding: 2% 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 2;
+        }
+
+        nav img {
+            width: 150px;
+        }
+
+        .nav-links {
+            flex: 1;
+            text-align: right;
+        }
+
+        .nav-links ul li {
+            list-style: none;
+            display: inline-block;
+            margin-left: 40px;
+            position: relative;
+            padding: 8px 12px;
+        }
+
+        .nav-links ul li a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 17px;
+        }
+
+        .nav-links ul li::after {
+            content: '';
+            width: 0%;
+            height: 2px;
+            background: #008cff;
+            display: block;
+            margin: auto;
+            transition: 0.5s;
+        }
+
+        .nav-links ul li:hover::after {
+            width: 100%;
+        }
+
+        .content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .content h1 {
+            font-size: 160px;
+            color: #fff;
+            font-weight: 600;
+            transition: 0.5s;
+        }
+
+        .content h1:hover {
+            -webkit-text-stroke: 2px #fff;
+            color: transparent;
+        }
+
+        .btn {
+            text-decoration: none;
+            display: inline-block;
+            color: #fff;
+            font-size: 24px;
+            border: 1px solid #fff;
+            padding: 12px 34px;
+            border-radius: 50px;
+            margin-top: 20px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .btn:hover {
+            border: 1px solid #008cff;
+            color: #008cff;
+            transition: 0.5s;
+        }
+
+        nav .fa {
+            display: none;
+        }
+
+        /*--------MODERN REGISTRATION FORM-------*/
+        .subscription-section {
+            padding: 90px 20px;
+            background: linear-gradient(180deg, #f4f8fc 0%, #ffffff 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 560px;
+            padding: 44px 42px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(4, 9, 30, 0.08);
+            border: 1px solid #e6eef6;
+            text-align: left;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-badge {
+            display: inline-block;
+            background: #edf7fd;
+            color: #008cff;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-bottom: 12px;
+        }
+
+        .form-header h2 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #0b132b;
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 7px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="password"],
+        .form-group input[type="date"] {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1.5px solid #dbe4ee;
+            border-radius: 12px;
+            background-color: #f8fafc;
+            color: #0f172a;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .form-group input::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-group input:focus {
+            background-color: #ffffff;
+            border-color: #008cff;
+            box-shadow: 0 0 0 4px rgba(0, 140, 255, 0.12);
+        }
+
+        .error-msg {
+            color: #ef4444;
+            font-size: 12px;
+            margin-top: 5px;
+            min-height: 16px;
+        }
+
+        .gender-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .gender-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 16px;
+            border: 1.5px solid #dbe4ee;
+            border-radius: 12px;
+            background-color: #f8fafc;
+            color: #1e293b;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin-bottom: 0 !important;
+        }
+
+        .gender-card:hover {
+            border-color: #008cff;
+            background-color: #f0f8ff;
+        }
+
+        .gender-card input[type="radio"] {
+            accent-color: #008cff;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .gender-card:has(input[type="radio"]:checked) {
+            border-color: #008cff;
+            background-color: #edf7fd;
+            color: #008cff;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #008cff 0%, #0066cc 100%);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            margin-top: 8px;
+            box-shadow: 0 10px 24px rgba(0, 140, 255, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(0, 140, 255, 0.38);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /*----------FOOTER--------*/
+        .site-footer {
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            color: #5c5e62;
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #f5f5f5;
+        }
+
+        .footer-note p {
+            max-width: 800px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+        }
+
+        .footer-note a {
+            color: #5c5e62;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .footer-note a:hover {
+            border-bottom: 1px solid #5c5e62;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .footer-links h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #5c5e62;
+            margin: 0;
+        }
+
+        .footer-links a {
+            color: #5c5e62;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .footer-links a:hover {
+            border-bottom: 1px solid #5c5e62;
+        }
+
+        @media (max-width: 768px) {
+            .content h1 {
+                font-size: 50px;
+            }
+
+            .nav-links ul li a {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                background: #008cff;
+                height: 100vh;
+                width: 200px;
+                top: 0;
+                right: -200px;
+                text-align: left;
+                z-index: 3;
+                transition: 1s;
+            }
+
+            nav .fa {
+                display: block;
+                color: #fff;
+                margin: 10px;
+                font-size: 22px;
+                cursor: pointer;
+            }
+
+            .nav-links ul {
+                padding: 0px;
+            }
+
+            .content a {
+                font-size: 15px;
+                border: 2px solid #fff;
+                padding: 10px 40px;
+                border-radius: 50px;
+                margin-top: 10px;
+            }
+
+            .form-container {
+                padding: 30px 22px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <video autoplay loop muted playsinline class="back-video"> 
+            <source src="images/5.mp4" type="video/mp4">
+        </video> 
+         <nav>
+            <a href="index.html"><img src="images/logo.png"></a>
+            <div class="nav-links" id="navigasi">
+                <i class="fa fa-times" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="gallery.html">GALLERY</a></li>
+                    <li><a href="service.html">SERVICE</a></li>
+                    <li><a href="aboutus.html">ABOUT US</a></li>
+                    <li><a href="subscription.html">SUBSCRIPTION</a></li>
+                </ul> 
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>
+        <div class="content">
+            <h1>Subscription</h1>
+            <a href="#form-link" class="btn">Learn More</a>
+        </div>
+    </div>
+
 <!-------FORM-------->
 <section class="subscription-section" id="form-link">
     <div class="form-container">
@@ -53,3 +493,26 @@
         </form>
     </div>
 </section>
+
+<!-------FOOTER-------->
+<footer class="site-footer">
+    <div class="footer-note">
+        <p>
+            <sup>1</sup> A ship from ShipDecKK is as unique as its owner—crafted to reflect individual needs and aspirations. We’re here to help you discover your perfect vessel through our trusted ShipDecKK dealership network and immersive online platform.
+        </p>
+    </div>
+    <div class="footer-links">
+        <h4>&copy; 2020 ShipDecKK</h4>
+        <a href="#">Privacy & Legal</a>
+        <a href="#">Selling Ships</a>
+        <a href="#">Contact</a>
+        <a href="#">News</a>
+        <a href="#">Get Updates</a>
+        <a href="#">Locations</a>
+        <a href="#">Learn</a>
+    </div>
+</footer>
+
+<script src="subsription.js"></script>
+</body>
+</html>
