@@ -12,13 +12,13 @@
 </head>
 <body>
     <div class="header">
-        <video autoplay loop muted class="back-video"> 
-            <source src="images/4.mp4"controls type="video/mp4">
+        <video autoplay loop muted playsinline class="back-video"> 
+            <source src="images/4.mp4" type="video/mp4">
         </video> 
          <nav>
-            <a href="home.html"><img src="images/logo.png"></a>
+            <a href="index.html"><img src="images/logo.png"></a>
             <div class="nav-links" id="navigasi">
-                <i class="fa fa-times" onclick = "hideMenu()"></i>
+                <i class="fa fa-times" onclick="hideMenu()"></i>
                 <ul>
                     <li><a href="index.html">HOME</a></li>
                     <li><a href="gallery.html">GALLERY</a></li>
@@ -27,15 +27,15 @@
                     <li><a href="subscription.html">SUBSCRIPTION</a></li>
                 </ul> 
             </div>
-            <i class="fa fa-bars" onclick = "showMenu()"></i>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
         </nav>
-    <div class="content">
-        <h1>About Us</h1>
-        <a href="#about-us" class="btn">Get To Know Us</a>
+        <div class="content">
+            <h1>About Us</h1>
+            <a href="#about-us" class="btn">Get To Know Us</a>
+        </div>
     </div>
-    </div>
-<!-------ABOUT US-------->
 
+<!-------ABOUT US-------->
 <div class="aboutus" id="about-us">
     <h1>Welcome to ShipDecKK</h1>
     <p>
@@ -60,7 +60,7 @@
         </p>
     </div>
     <div class="footer-links">
-        <h4>&copy; 2020 ShipDecKK</h4> <!--(&copy -> untuk buat huruf @)-->
+        <h4>&copy; 2020 ShipDecKK</h4>
         <a href="#">Privacy & Legal</a>
         <a href="#">Selling Ships</a>
         <a href="#">Contact</a>
@@ -70,7 +70,6 @@
         <a href="#">Learn</a>
     </div>
 </footer>
-
 
 <script src="script.js"></script>
 </body>
