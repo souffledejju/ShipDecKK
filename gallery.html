@@ -12,13 +12,13 @@
 </head>
 <body>
     <div class="header">
-        <video autoplay loop muted class="back-video"> 
-            <source src="images/2.mp4"controls type="video/mp4">
+        <video autoplay loop muted playsinline class="back-video"> 
+            <source src="images/2.mp4" type="video/mp4">
         </video> 
          <nav>
-            <a href="home.html"><img src="images/logo.png"></a>
+            <a href="index.html"><img src="images/logo.png"></a>
             <div class="nav-links" id="navigasi">
-                <i class="fa fa-times" onclick = "hideMenu()"></i>
+                <i class="fa fa-times" onclick="hideMenu()"></i>
                 <ul>
                     <li><a href="index.html">HOME</a></li>
                     <li><a href="gallery.html">GALLERY</a></li>
@@ -27,16 +27,16 @@
                     <li><a href="subscription.html">SUBSCRIPTION</a></li>
                 </ul> 
             </div>
-            <i class="fa fa-bars" onclick = "showMenu()"></i>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
         </nav>
-    <div class="content">
-        <h1>Gallery</h1>
-        <a href="#gallery-section" class="btn">Find Ship Model</a>
-    </div>
+        <div class="content">
+            <h1>Gallery</h1>
+            <a href="#gallery-section" class="btn">Find Ship Model</a>
+        </div>
     </div>
 
 <!-----GALLERY----->
-    <div class="gallery" id = "gallery-section">
+    <div class="gallery" id="gallery-section">
         <h1>Our Ship Gallery</h1>
         <div class="gallery_box">
             <div class="gallery_card">
@@ -49,7 +49,6 @@
                     <h3>$99999999</h3>
                     <a href="#" class="gallery_btn">Buy Now</a>
                 </div>
-                
             </div>
             <div class="gallery_card">
                 <div class="gallery_image">
@@ -57,8 +56,7 @@
                 </div>
                 <div class="gallery_info">
                     <h2>High-End Yatch Y2K</h2>
-                    <p>Distinctive luxury yacht featuring superstructure. Its modern, angular design emphasizes speed and style, with visible deck spaces on multiple levels for onboard enjoyment.
-                    </p>
+                    <p>Distinctive luxury yacht featuring superstructure. Its modern, angular design emphasizes speed and style, with visible deck spaces on multiple levels for onboard enjoyment.</p>
                     <h3>$74619999</h3>
                     <a href="#" class="gallery_btn">Buy Now</a>
                 </div>
@@ -140,7 +138,7 @@
             </p>
         </div>
         <div class="footer-links">
-            <h4>&copy; 2020 ShipDecKK</h4> <!--(&copy -> untuk buat huruf @)-->
+            <h4>&copy; 2020 ShipDecKK</h4>
             <a href="#">Privacy & Legal</a>
             <a href="#">Selling Ships</a>
             <a href="#">Contact</a>
@@ -150,7 +148,6 @@
             <a href="#">Learn</a>
         </div>
     </footer>
-    
 
 <script src="script.js"></script>
 </body>
